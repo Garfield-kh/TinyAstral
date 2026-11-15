@@ -23,12 +23,16 @@ Runjia Tan<sup>3</sup>, Zhengyu Wen<sup>2</sup>, Qi Wang<sup>2</sup>, Xiaoyu He<
 
 <br>
 
+**TinyAstral** builds small embodied agents for robot manipulation in two stages: **recursive self-improvement (RSI)**
+of the harness around a frozen teacher, then **distillation** into tiny students.
+
 A frozen open-weight **~180B teacher** improves only through changes to its **harness** (tools, feedback, memory,
 recovery): frontier LLM agents propose edits, and each edit is kept only if it passes a paired statistical test. On
 RoboTwin this lifts the teacher from **33.4% to 63.6%**. Its trajectories, reasoning and failure recovery included, are
 then distilled into **0.8B–4B students** that take its place in the same harness. **TinyAstral-4B reaches 62.8%**, stays
-close to its teacher on six benchmarks with about **1/45 of its parameters**, and drives a real SO-ARM101 arm closed loop,
-served on **Huawei Ascend Atlas A2**.
+close to its teacher on six simulation benchmarks with about **1/45 of its parameters**, and drives a real SO-ARM101 arm
+closed loop, served on **Huawei Ascend Atlas A2**. Training benchmarks: RoboTwin-50, Guava, LIBERO-PRO; zero-shot:
+SimplerEnv, VLABench, EB-Manipulation.
 
 <p align="center">
   <a href="https://garfield-kh.github.io/TinyAstral/#video"><img src="assets/promo_thumb.jpg" width="80%" alt="TinyAstral overview video: a 4B student matches its 180B teacher on six benchmarks. Click to watch on the project homepage."></a>
