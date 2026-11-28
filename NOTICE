@@ -53,6 +53,15 @@ Benchmarks / simulators (used through adapters; not redistributed)
       No license file in the upstream repository (checked 2026-10-30).
       TODO: verify upstream license before publication.
 
+Real-robot embodiment (embodiments/piper/; used through their APIs, not redistributed)
+  * pyAgxArm (AgileX Robotics), https://github.com/agilexrobotics/pyAgxArm
+      GNU LGPL v3.0. Imported by the robot-side scripts; installed by the user.
+  * Orbbec SDK v1 (Orbbec), https://github.com/orbbec/OrbbecSDK
+      Used under its own license. robot_side/ob_depth_dump.c is compiled against the
+      user-installed SDK; the SDK is not included.
+  * The example calibration and run records in embodiments/piper/examples/ are original
+    data of this repository (Apache-2.0).
+
 Not included
   * Ultralytics YOLO weights/code (AGPL-3.0) are NOT included and are not used by
     the TinyAstral harness.

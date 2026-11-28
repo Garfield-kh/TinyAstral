@@ -1,0 +1,98 @@
+mode LIVE | right arm frame from T_top2right.json | model http://127.0.0.1:8000/v1
+
+=== step 0  top depth age 103 ms (fresh=True), wrist ages {'left': 1063155, 'right': 104}
+model 2.6s  think: I need to move both blocks (pink and green) onto the purple plate. The blocks are on the black plate on the right side, and the purple plate is on the left side. Let me start by grasping the pink block with the right arm (it's on the right side).  Actually, let me think about the strategy. The block
+CALL {"name": "grasp", "arguments": {"arm": "right", "object": "pink block"}}
+    RUN  home right: cd ~/tinyastral_piper/robot_side; timeout 30 python3 piper_io.py enable right 2>&1 | grep -v WARN | tail -1; PIPER_ARM=right timeout 90 python3 piper_jmove.py --min-z 0.12 -- 64.3,75.8,-50,-18.5,62.5,72.2 2>&1 | grep -v WARN | tail -2
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.3219 -0.0752 0.3000
+    RUN  python3 wrist_locate.py right pink block --near 0.3219,-0.0752
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.2893 -0.1238 0.3000
+    RUN  python3 wrist_locate.py right pink block --near 0.3219,-0.0752
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.3543 -0.0948 0.2200
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.3543 -0.0948 0.2200 --grip 80
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.3543 -0.0948 0.1680 --grip 0
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.3543 -0.0948 0.2200
+RESULT {"right": {"code": "OK", "grasp": "top-down", "grasp_point_cm": [40.3, -7.8, 4.1], "approach": "top-down", "finger_opening": 0.338, "lift_test": "held at 22 cm", "attempts": 1}}
+
+=== step 1  top depth age 94 ms (fresh=True), wrist ages {'left': 1311861, 'right': 27}
+model 1.7s  think: The right arm is holding the pink block, so I need to place it on the purple plate.
+CALL {"name": "place", "arguments": {"arm": "right", "object": "pink block", "ref": "purple plate", "relation": "on"}}
+RESULT {"right": {"code": "UNREACHABLE", "why": "the right arm cannot reach that spot; only the left arm can. Place pink block in the shared area first, then grasp it with the left arm. Shared area (BOTH arms reach it): table x -5..6 cm, y -40..-2 cm. The left arm cannot reach x > 5 cm; the right arm cannot reach x < -5 cm. To bring an object to the other side, call handover(object, to_arm): the holding arm puts it down near table (0, -20) and the other arm picks it up. (Or place it at xy [0, -20] yourself, home, and grasp it with the OTHER arm.)"}}
+
+=== step 2  top depth age 26 ms (fresh=True), wrist ages {'left': 1331867, 'right': 59}
+model 3.8s  think: The right arm holds the pink block but can't reach the purple plate (which is on the left side, x < -5). The instruction says: place it in the shared area first, then grasp with left arm. Let me place the pink block on the table at a shared point, e.g., xy=[0,-20], then handover to left arm.  Actual
+CALL {"name": "place", "arguments": {"arm": "right", "object": "pink block", "ref": "table", "xy": [0, -20]}}
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.2214 0.3043 0.2200
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.2214 0.3043 0.1680 --grip 80
+    RUN  PIPER_ARM=right GRASP_RPY=180,18.1,179.7 GRIP_FORCE=1.0 python3 goto.py 0.2214 0.3043 0.2200
+RESULT {"right": {"code": "OK", "placed_at_cm": [0.1, -20.0, 2.9], "next": "pink block is in the shared area; home the right arm, then grasp it with the left arm and finish the task with the left arm (the right arm cannot reach the goal)."}}
+
+=== step 3  top depth age 22 ms (fresh=True), wrist ages {'left': 1475850, 'right': 92}
+model 1.6s  think: The pink block is now at the center, so I need to home the right arm and then grasp it with the left arm.
+CALL {"name": "home", "arguments": {"arm": "right"}}
+    RUN  home right: cd ~/tinyastral_piper/robot_side; timeout 30 python3 piper_io.py enable right 2>&1 | grep -v WARN | tail -1; PIPER_ARM=right timeout 90 python3 piper_jmove.py --min-z 0.12 -- 64.3,75.8,-50,-18.5,62.5,72.2 2>&1 | grep -v WARN | tail -2
+    RUN  home right: cd ~/tinyastral_piper/robot_side; timeout 30 python3 piper_io.py enable right 2>&1 | grep -v WARN | tail -1; PIPER_ARM=right timeout 90 python3 piper_jmove.py --min-z 0.12 -- 0,0,0,0,21.9,0 2>&1 | grep -v WARN | tail -2
+RESULT {"right": {"code": "OK"}}
+
+=== step 4  top depth age 59 ms (fresh=True), wrist ages {'left': 1503726, 'right': 26}
+model 1.6s  think: The pink block is now in the middle of the table, so I need to grasp it with my left arm and position it on the purple plate.
+CALL {"name": "grasp", "arguments": {"arm": "left", "object": "pink block"}}
+    RUN  home left: cd ~/tinyastral_piper/robot_side; timeout 30 python3 piper_io.py enable left 2>&1 | grep -v WARN | tail -1; PIPER_ARM=left timeout 90 python3 piper_jmove.py --min-z 0.12 -- -64.3,75.8,-50,18.5,62.5,-72.2 2>&1 | grep -v WARN | tail -2
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.1855 -0.3008 0.2990
+    wrist look skipped: goto failed: "start": [0.1856, -0.3008, 0.2511, 180.0, 18.2, -179.7], "target": [0.1855, -0.3008, 0.299, 180.0, 18.2, -1
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.1855 -0.3008 0.2200
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.1855 -0.3008 0.2200 --grip 80
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.1855 -0.3008 0.1465 --grip 0
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.1855 -0.3008 0.2200
+RESULT {"left": {"code": "OK", "grasp": "top-down", "grasp_point_cm": [-0.2, -23.4, 3.4], "approach": "top-down", "finger_opening": 0.416, "lift_test": "held at 22 cm", "attempts": 1}}
+
+=== step 5  top depth age 91 ms (fresh=True), wrist ages {'left': 1654951, 'right': 58}
+model 1.8s  think: Now place pink block onto purple plate with left arm. Purple plate is on left side (x < 0), so left arm can reach.
+CALL {"name": "place", "arguments": {"arm": "left", "object": "pink block", "ref": "purple plate", "relation": "on"}}
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.2510 0.0157 0.2600
+    RUN  python3 wrist_locate.py left purple plate --near 0.3110,0.0157
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.2510 0.0157 0.2200
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3110 0.0157 0.2200
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3110 0.0157 0.1690 --grip 80
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3110 0.0157 0.2200
+RESULT {"left": {"code": "OK", "placed_at_cm": [-31.9, -10.9, 5.9]}}
+
+=== step 6  top depth age 39 ms (fresh=True), wrist ages {'left': 1831343, 'right': 6}
+model 2.6s  think: The pink block is now on the purple plate. Now I need to grasp the green block. The green block appears to be near the pink block (it was under it? Actually the left wrist camera shows pink block with green behind it). Let me locate objects first.  Actually the green block seems to be right next to 
+CALL {"name": "grasp", "arguments": {"arm": "left", "object": "green block"}}
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3086 0.0213 0.2700
+    RUN  python3 wrist_locate.py left green block --near 0.3086,0.0213
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3086 0.0213 0.2200
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3086 0.0213 0.2200 --grip 80
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3086 0.0213 0.1320 --grip 0
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3086 0.0213 0.2200
+RESULT {"left": {"code": "OK", "grasp": "top-down", "grasp_point_cm": [-32.5, -11.1, 2.2], "approach": "top-down", "finger_opening": 0.389, "lift_test": "held at 22 cm", "attempts": 1}}
+
+=== step 7  top depth age 107 ms (fresh=True), wrist ages {'left': 1977638, 'right': 74}
+model 2.9s  think: The left arm grasped the green block, but I'm uncertain whether it grabbed the pink block that was on the plate or the green one underneath. The grasp point at z=2.2 suggests it picked up the green block, though the wrist camera shows a pink block in the foreground, which might be the pink block sti
+CALL {"name": "place", "arguments": {"arm": "left", "object": "green block", "ref": "purple plate", "relation": "on"}}
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.1100 -0.0600 0.2200
+    parked left arm and looked again: purple plate visible=True
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.2590 0.0207 0.2600
+    RUN  python3 wrist_locate.py left purple plate --near 0.3190,0.0207
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.2590 0.0207 0.2200
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3190 0.0207 0.2200
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3190 0.0207 0.1700 --grip 80
+    RUN  PIPER_ARM=left GRASP_RPY=180,18.2,-179.7 GRIP_FORCE=1.0 python3 goto.py 0.3190 0.0207 0.2200
+RESULT {"left": {"code": "OK", "placed_at_cm": [-32.4, -10.1, 6.0]}}
+
+=== step 8  top depth age 43 ms (fresh=True), wrist ages {'left': 2201413, 'right': 8}
+model 2.8s  think: The green block was placed at [-32.4, -10.1] which is on the purple plate (plate center around [-32, -10]). The left wrist camera shows the pink block on the plate, and the green block appears to be behind it (partially visible). Let me verify both are on the plate.  Actually the head camera shows t
+CALL {"name": "verify", "arguments": {"checks": [["on", "pink block", "purple plate"], ["on", "green block", "purple plate"]]}}
+    RUN  home left: cd ~/tinyastral_piper/robot_side; timeout 30 python3 piper_io.py enable left 2>&1 | grep -v WARN | tail -1; PIPER_ARM=left timeout 90 python3 piper_jmove.py --min-z 0.12 -- -64.3,75.8,-50,18.5,62.5,-72.2 2>&1 | grep -v WARN | tail -2
+    RUN  home left: cd ~/tinyastral_piper/robot_side; timeout 30 python3 piper_io.py enable left 2>&1 | grep -v WARN | tail -1; PIPER_ARM=left timeout 90 python3 piper_jmove.py --min-z 0.12 -- 0,0,0,0,21.9,0 2>&1 | grep -v WARN | tail -2
+RESULT {"checks": [{"check": ["on", "pink block", "purple plate"], "why": "xy offset 3.0, 2.1 cm; bottom of pink block 1.7 cm, top of purple plate 2.5 cm", "ok": true}, {"check": ["on", "green block", "purple plate"], "why": "centre of green block inside purple plate (29% of its radius)", "ok": true}], "code": "OK"}
+
+=== step 9  top depth age 26 ms (fresh=True), wrist ages {'left': 2242066, 'right': 95}
+model 1.9s  think: Both blocks are on the purple plate. The head camera shows the pink block on top of the green block, both on the purple plate. Done.
+CALL {"name": "done", "arguments": {"checks": [["on", "pink block", "purple plate"], ["on", "green block", "purple plate"]]}}
+RESULT {"checks": [{"check": ["on", "pink block", "purple plate"], "why": "xy offset 3.1, 2.0 cm; bottom of pink block 1.4 cm, top of purple plate 2.6 cm", "ok": true}, {"check": ["on", "green block", "purple plate"], "why": "centre of green block inside purple plate (28% of its radius)", "ok": true}], "code": "OK"}
+
+terminal: done
+
+log -> runs/piper/both_blocks_to_purple_plate/log.json

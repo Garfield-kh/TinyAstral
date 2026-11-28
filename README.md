@@ -73,6 +73,11 @@ the cameras, calls one tool at a time and reads each result.
 timeline. Arm motion is fast-forwarded (the speed is shown on the video); the on-screen clock shows real elapsed time.
 The same videos with chapter controls are on the <a href="https://garfield-kh.github.io/TinyAstral/#real">homepage</a>.</sub>
 
+The same planner also drives an AgileX Piper dual-arm with three RGB-D cameras, with the bimanual <i>H</i>\* system
+prompt unchanged. [embodiments/piper/](embodiments/piper/README.md) contains the calibration, the tool layer that maps
+the planner's tool calls to Piper motions (including handover between the arms through the table), the robot-side
+scripts, and four recorded episodes (logs, camera snapshots and videos).
+
 ## Main results
 
 <p align="center">
@@ -178,6 +183,7 @@ zeroshot/                SimplerEnv, VLABench, EB-Manipulation drivers and score
 perception/              SAM3 HTTP server (CUDA and Huawei Ascend Atlas A2)
 serving/                 vLLM (GPU) and SGLang (Huawei Ascend Atlas A2) launch scripts, SAM3 launchers
 train/                   ms-swift recipe of the released students
+embodiments/piper/       AgileX Piper dual-arm: calibration, tool layer, robot-side scripts, example runs
 tests/                   request-equivalence checks against the code used for the paper
 docs/                    per-benchmark installation, serving, Huawei Ascend Atlas A2, training, consistency
 assets/                  figures for this README

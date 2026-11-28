@@ -1,0 +1,6 @@
+{
+ "task": "Put the orange on the black plate.",
+ "objects": "orange,purple plate,black plate",
+ "steps": 8,
+ "command": "python3 run_episode.py --live --task \"Put the orange on the black plate.\" --objects \"orange,purple plate,black plate\" --steps 8 --out runs/piper/orange_on_black_plate"
+}

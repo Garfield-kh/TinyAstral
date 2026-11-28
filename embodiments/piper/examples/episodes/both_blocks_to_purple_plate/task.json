@@ -1,0 +1,6 @@
+{
+ "task": "Move both blocks onto the purple plate.",
+ "objects": "pink block,green block,black plate,purple plate",
+ "steps": 20,
+ "command": "python3 run_episode.py --live --task \"Move both blocks onto the purple plate.\" --objects \"pink block,green block,black plate,purple plate\" --steps 20 --out runs/piper/both_blocks_to_purple_plate"
+}

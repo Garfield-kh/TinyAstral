@@ -1,0 +1,6 @@
+{
+ "task": "Put the green block on the black plate and the pink block on the purple plate.",
+ "objects": "green block,pink block,black plate,purple plate",
+ "steps": 20,
+ "command": "python3 run_episode.py --live --task \"Put the green block on the black plate and the pink block on the purple plate.\" --objects \"green block,pink block,black plate,purple plate\" --steps 20 --out runs/piper/cross_sort_two_plates"
+}

@@ -1,0 +1,6 @@
+{
+ "task": "Take a pink block off the purple plate and put it on the table next to the orange.",
+ "objects": "pink block,green block,purple block,orange,purple plate,black plate,cup",
+ "steps": 8,
+ "command": "python3 run_episode.py --live --task \"Take a pink block off the purple plate and put it on the table next to the orange.\" --objects \"pink block,green block,purple block,orange,purple plate,black plate,cup\" --steps 8 --out runs/piper/pink_block_to_table"
+}

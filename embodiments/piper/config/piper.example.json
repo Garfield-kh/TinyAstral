@@ -1,0 +1,32 @@
+{
+ "_about": "Machine-specific settings of one AgileX Piper dual-arm setup. The numbers are those of the robot the example runs were recorded on; measure your own (see embodiments/piper/README.md). Copy this file to config/piper.json, or point PIPER_CONFIG at your copy. Lengths in metres, angles in degrees, poses in each arm's own base frame (flange).",
+ "cameras": {
+  "head": "HEAD_CAMERA_SERIAL",
+  "wrist_left": "LEFT_WRIST_CAMERA_SERIAL",
+  "wrist_right": "RIGHT_WRIST_CAMERA_SERIAL"
+ },
+ "arms": {
+  "left": {"can": "can1"},
+  "right": {"can": "can0"}
+ },
+ "robot": {
+  "frame_url": "http://127.0.0.1:8080/frame/{serial}.jpg",
+  "depth_dir": "depth_live",
+  "python": "python3"
+ },
+ "safety": {
+  "left": {"x": [-0.05, 0.40], "y": [-0.36, 0.25], "z": [0.125, 0.45]},
+  "right": {"x": [-0.05, 0.40], "y": [-0.25, 0.36], "z": [0.145, 0.45]}
+ },
+ "grasp_z": {"left": 0.132, "right": 0.153},
+ "grasp_rpy": {"left": "180,18.2,-179.7", "right": "180,18.1,179.7"},
+ "z_safe": 0.22,
+ "grip_max": {"left": 0.080, "right": 0.069},
+ "table_plane": [0.0091, -0.0106, 0.1074],
+ "right_from_left": [0.001, 0.6065, 0.027],
+ "high_q": {"left": "-64.3,75.8,-50,18.5,62.5,-72.2", "right": "64.3,75.8,-50,-18.5,62.5,72.2"},
+ "home_q": {"left": "0,0,0,0,21.9,0", "right": "0,0,0,0,21.9,0"},
+ "home_tcp": {"left": [0.0507, -0.0011, 0.1637], "right": [0.0507, 0.0011, 0.1637]},
+ "park": {"left": [0.11, -0.06, 0.22], "right": [0.11, 0.06, 0.22]},
+ "wrist_hover": {"left": 0.27, "right": 0.28}
+}
