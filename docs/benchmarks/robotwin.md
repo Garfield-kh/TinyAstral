@@ -16,12 +16,12 @@ construction), with the shared `harness/tools.py` and `harness/geom.py`. The ada
 
 ## Install
 
-1. RoboDawn with its pinned RoboTwin submodule. Paper runs: RoboDawn `60d71ec840105339f58ecd15633d1c0e50bb90e2`,
+1. RoboDawn with its pinned RoboTwin submodule. Paper runs: RoboDawn `9247f366cd31f278e10f2fbe5fe8469b5f1b5b94`,
    RoboTwin submodule `96c1feab536306b50c26af200044fcdf126e8904`.
    ```bash
    mkdir -p third_party && cd third_party
    git clone https://github.com/Hugo-AGI/RoboDawn.git && cd RoboDawn
-   git checkout 60d71ec840105339f58ecd15633d1c0e50bb90e2 && git submodule update --init RoboTwin
+   git checkout 9247f366cd31f278e10f2fbe5fe8469b5f1b5b94 && git submodule update --init RoboTwin
    ```
 2. Follow RoboTwin's own installation (conda env `RoboTwin`, Python 3.10, SAPIEN 3.0.0b1, mplib 0.2.1, torch 2.7.1 in
    the paper runs) and download its assets (embodiments, objects, textures) as described in the RoboTwin README.
