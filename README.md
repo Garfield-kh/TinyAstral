@@ -73,10 +73,39 @@ the cameras, calls one tool at a time and reads each result.
 timeline. Arm motion is fast-forwarded (the speed is shown on the video); the on-screen clock shows real elapsed time.
 The same videos with chapter controls are on the <a href="https://garfield-kh.github.io/TinyAstral/#real">homepage</a>.</sub>
 
-The same planner also drives an AgileX Piper dual-arm with three RGB-D cameras, with the bimanual <i>H</i>\* system
-prompt unchanged. [embodiments/piper/](embodiments/piper/README.md) contains the calibration, the tool layer that maps
-the planner's tool calls to Piper motions (including handover between the arms through the table), the robot-side
-scripts, and four recorded episodes (logs, camera snapshots and videos).
+### A second robot: AgileX Piper dual-arm
+
+The same TinyAstral-4B planner, with the bimanual <i>H</i>\* system prompt unchanged and no retraining, also drives an
+AgileX Piper dual-arm with three RGB-D cameras (one head camera, one on each wrist) and SAM3 segmentation. Everything
+specific to the robot sits outside the model, in [embodiments/piper/](embodiments/piper/README.md):
+
+1. **Calibration** ([steps](embodiments/piper/README.md#calibration)): a printed ChArUco board gives the hand-eye
+   transform of each wrist camera and the head-camera-to-base transform of each arm; a few grasps fix the grasp
+   offset; a short hover sequence maps wrist-camera measurements to top-down grasp targets; the table plane is refit
+   from head depth.
+2. **Tool layer** ([how it works](embodiments/piper/README.md#how-it-works)): each tool call of the planner
+   (`locate`, `grasp`, `place`, `handover`, `verify`, `done`, ...) becomes Piper motions, using SAM3 and depth from the
+   head camera, refined by the wrist camera before grasping; objects are passed between the arms through a shared
+   area on the table. Results go back in the format the planner was trained on.
+3. **Robot side**: Cartesian and joint moves and the gripper through AgileX `pyAgxArm`, and depth capture from the
+   Orbbec cameras; the host runs them locally or over ssh.
+4. **Episodes** ([running an episode](embodiments/piper/README.md#running-an-episode)): snapshot, planner, one tool
+   call, result, repeated until `done`; `--resume` continues an interrupted episode on the same history.
+5. **Records and checks** ([example runs](embodiments/piper/README.md#example-runs)): four recorded episodes with
+   logs, camera snapshots and videos, and an offline replay that re-checks the request format without the robot.
+
+<p align="center">
+  <img src="assets/real_robot_piper.gif" width="100%" alt="Dashboards of two AgileX Piper runs, played in turn: TinyAstral-4B moves both blocks onto the purple plate with one relay through the table, then swaps the green and pink blocks between the two plates with three handovers through the table; head and wrist cameras, SAM3 detections, the model's reasoning, each tool call with its sub-steps and result, and the episode timeline.">
+  <br>
+  <sub>① <i>"Move both blocks onto the purple plate."</i> (10 tool calls) &nbsp; ② <i>"Put the green block on the black plate and the pink block on the purple plate."</i> (20 tool calls)</sub>
+</p>
+
+<sub>The GIF is sped up. Full videos of all four recorded episodes:
+<a href="embodiments/piper/examples/episodes/orange_on_black_plate/video.mp4">orange onto the black plate</a> ·
+<a href="embodiments/piper/examples/episodes/pink_block_to_table/video.mp4">pink block next to the orange</a> ·
+<a href="embodiments/piper/examples/episodes/both_blocks_to_purple_plate/video.mp4">both blocks onto the purple plate</a> ·
+<a href="embodiments/piper/examples/episodes/cross_sort_two_plates/video.mp4">cross sort with three handovers</a>;
+also with chapter controls on the <a href="https://garfield-kh.github.io/TinyAstral/#real">homepage</a>.</sub>
 
 ## Main results
 
