@@ -30,8 +30,9 @@ A frozen open-weight **~180B teacher** improves only through changes to its **ha
 recovery): frontier LLM agents propose edits, and each edit is kept only if it passes a paired statistical test. On
 RoboTwin this lifts the teacher from **33.4% to 63.6%**. Its trajectories, reasoning and failure recovery included, are
 then distilled into **0.8B–4B students** that take its place in the same harness. **TinyAstral-4B reaches 62.8%**, stays
-close to its teacher on six simulation benchmarks with about **1/45 of its parameters**, and drives a real SO-ARM101 arm
-closed loop, served on **Huawei Ascend Atlas A2**. Training benchmarks: RoboTwin-50, Guava, LIBERO-PRO; zero-shot:
+close to its teacher on six simulation benchmarks with about **1/45 of its parameters**, and drives two real robots
+closed loop, a SO-ARM101 arm and an **AgileX Piper dual-arm** ([new: full Piper adaptation](embodiments/piper/README.md)),
+served on **Huawei Ascend Atlas A2**. Training benchmarks: RoboTwin-50, Guava, LIBERO-PRO; zero-shot:
 SimplerEnv, VLABench, EB-Manipulation.
 
 <p align="center">
@@ -56,28 +57,28 @@ candidate edit, by phase and category, as the run progresses.
   <img src="assets/rsi_evolution.gif" width="100%" alt="Animation: success on RoboTwin-50 across accepted harness versions, linked to a capability star map in which each dot is one candidate harness edit, by RSI phase and category; 296 candidates, 121 adopted, and a final harness holding 101.">
 </p>
 
-## Real robot
+## Real robots
 
-TinyAstral-4B drives a real SO-ARM101 arm closed loop, with the planner served on **Huawei Ascend Atlas A2**: it sees
-the cameras, calls one tool at a time and reads each result.
+### AgileX Piper dual-arm (new)
+
+TinyAstral-4B, with the bimanual <i>H</i>\* system prompt unchanged and no retraining, drives an
+AgileX Piper dual-arm with three RGB-D cameras (one head camera, one on each wrist) and SAM3 segmentation. Everything
+specific to the robot sits outside the model.
 
 <p align="center">
-  <img src="assets/real_robot.gif" width="100%" alt="Dashboards of two real-robot runs, played in turn: TinyAstral-4B puts the pink ball into the pink box and the blue ball into the blue box, then stacks the blue tape roll on the white one and the brown roll on the blue one; front, wrist and side cameras, the model's reasoning and output, each tool result and the episode timeline.">
+  <img src="assets/real_robot_piper.gif" width="100%" alt="Dashboards of two AgileX Piper runs, played in turn: TinyAstral-4B moves both blocks onto the purple plate with one relay through the table, then swaps the green and pink blocks between the two plates with three handovers through the table; head and wrist cameras, SAM3 detections, the model's reasoning, each tool call with its sub-steps and result, and the episode timeline.">
   <br>
-  <sub>① <i>"Put the pink ball into the pink box, and then put the blue ball into the blue box."</i> (10 model calls)</sub>
-  <br>
-  <sub>② <i>"Stack blue tape on white tape, and then stack brown tape on blue tape."</i> (8 tool calls)</sub>
+  <sub>① <i>"Move both blocks onto the purple plate."</i> (10 tool calls) &nbsp; ② <i>"Put the green block on the black plate and the pink block on the purple plate."</i> (20 tool calls)</sub>
 </p>
 
-<sub>Each clip is a full recorded run: three cameras, the planner's output and every tool result, and the episode
-timeline. Arm motion is fast-forwarded (the speed is shown on the video); the on-screen clock shows real elapsed time.
-The same videos with chapter controls are on the <a href="https://garfield-kh.github.io/TinyAstral/#real">homepage</a>.</sub>
+<sub>The GIF is sped up. Full videos of all four recorded episodes:
+<a href="embodiments/piper/examples/episodes/orange_on_black_plate/video.mp4">orange onto the black plate</a> ·
+<a href="embodiments/piper/examples/episodes/pink_block_to_table/video.mp4">pink block next to the orange</a> ·
+<a href="embodiments/piper/examples/episodes/both_blocks_to_purple_plate/video.mp4">both blocks onto the purple plate</a> ·
+<a href="embodiments/piper/examples/episodes/cross_sort_two_plates/video.mp4">cross sort with three handovers</a>;
+also with chapter controls on the <a href="https://garfield-kh.github.io/TinyAstral/#real">homepage</a>.</sub>
 
-### A second robot: AgileX Piper dual-arm
-
-The same TinyAstral-4B planner, with the bimanual <i>H</i>\* system prompt unchanged and no retraining, also drives an
-AgileX Piper dual-arm with three RGB-D cameras (one head camera, one on each wrist) and SAM3 segmentation. Everything
-specific to the robot sits outside the model, in [embodiments/piper/](embodiments/piper/README.md):
+The adaptation, in [embodiments/piper/](embodiments/piper/README.md):
 
 1. **Calibration** ([steps](embodiments/piper/README.md#calibration)): a printed ChArUco board gives the hand-eye
    transform of each wrist camera and the head-camera-to-base transform of each arm; a few grasps fix the grasp
@@ -94,18 +95,22 @@ specific to the robot sits outside the model, in [embodiments/piper/](embodiment
 5. **Records and checks** ([example runs](embodiments/piper/README.md#example-runs)): four recorded episodes with
    logs, camera snapshots and videos, and an offline replay that re-checks the request format without the robot.
 
+### SO-ARM101
+
+TinyAstral-4B drives a real SO-ARM101 arm closed loop, with the planner served on **Huawei Ascend Atlas A2**: it sees
+the cameras, calls one tool at a time and reads each result.
+
 <p align="center">
-  <img src="assets/real_robot_piper.gif" width="100%" alt="Dashboards of two AgileX Piper runs, played in turn: TinyAstral-4B moves both blocks onto the purple plate with one relay through the table, then swaps the green and pink blocks between the two plates with three handovers through the table; head and wrist cameras, SAM3 detections, the model's reasoning, each tool call with its sub-steps and result, and the episode timeline.">
+  <img src="assets/real_robot.gif" width="100%" alt="Dashboards of two real-robot runs, played in turn: TinyAstral-4B puts the pink ball into the pink box and the blue ball into the blue box, then stacks the blue tape roll on the white one and the brown roll on the blue one; front, wrist and side cameras, the model's reasoning and output, each tool result and the episode timeline.">
   <br>
-  <sub>① <i>"Move both blocks onto the purple plate."</i> (10 tool calls) &nbsp; ② <i>"Put the green block on the black plate and the pink block on the purple plate."</i> (20 tool calls)</sub>
+  <sub>① <i>"Put the pink ball into the pink box, and then put the blue ball into the blue box."</i> (10 model calls)</sub>
+  <br>
+  <sub>② <i>"Stack blue tape on white tape, and then stack brown tape on blue tape."</i> (8 tool calls)</sub>
 </p>
 
-<sub>The GIF is sped up. Full videos of all four recorded episodes:
-<a href="embodiments/piper/examples/episodes/orange_on_black_plate/video.mp4">orange onto the black plate</a> ·
-<a href="embodiments/piper/examples/episodes/pink_block_to_table/video.mp4">pink block next to the orange</a> ·
-<a href="embodiments/piper/examples/episodes/both_blocks_to_purple_plate/video.mp4">both blocks onto the purple plate</a> ·
-<a href="embodiments/piper/examples/episodes/cross_sort_two_plates/video.mp4">cross sort with three handovers</a>;
-also with chapter controls on the <a href="https://garfield-kh.github.io/TinyAstral/#real">homepage</a>.</sub>
+<sub>Each clip is a full recorded run: three cameras, the planner's output and every tool result, and the episode
+timeline. Arm motion is fast-forwarded (the speed is shown on the video); the on-screen clock shows real elapsed time.
+The same videos with chapter controls are on the <a href="https://garfield-kh.github.io/TinyAstral/#real">homepage</a>.</sub>
 
 ## Main results
 
